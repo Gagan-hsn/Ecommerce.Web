@@ -1,0 +1,37 @@
+@model IEnumerable<Ecommerce.Web.Models.Product>
+@{
+    ViewData["Title"] = "Products";
+    var cats = (IEnumerable<string>)ViewData["Categories"];
+}
+<h2>All Products</h2>
+
+<h3>Categories</h3>
+<ul>
+@foreach (var c in cats)
+{
+    <li>@c</li>
+}
+</ul>
+
+<table border="1" cellpadding="5">
+  <thead><tr><th>Id</th><th>Name</th><th>Category</th><th>Price</th><th></th></tr></thead>
+  <tbody>
+@foreach (var p in Model)
+{
+  <tr>
+    <td>@p.Id</td>
+    <td>@p.Name</td>
+    <td>@p.Category</td>
+    <td>@p.Price</td>
+    <td><a href="/Products/@p.Category/@p.Id">Details</a></td>
+  </tr>
+}
+  </tbody>
+</table>
+
+<h3>Try Filters</h3>
+<p>
+  Examples:
+  <a href="/Products/Filter/electronics/10000-80000">Electronics 10k–80k</a> |
+  <a href="/Products/Filter/books/1000-3000">Books 1k–3k</a>
+</p>

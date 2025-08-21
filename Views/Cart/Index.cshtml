@@ -1,0 +1,25 @@
+@model IEnumerable<Ecommerce.Web.Models.Product>
+@{
+    ViewData["Title"] = "Your Cart";
+}
+<h2>Your Cart</h2>
+
+@if (!Model.Any())
+{
+  <p>Cart is empty.</p>
+}
+else
+{
+  <ul>
+  @foreach (var p in Model)
+  {
+    <li>
+      @p.Name (₹@p.Price)
+      <form method="post" action="/Cart/Remove/@p.Id" style="display:inline;">
+        <button type="submit">Remove</button>
+      </form>
+    </li>
+  }
+  </ul>
+  <p><a href="/Checkout">Proceed to Checkout</a></p>
+}

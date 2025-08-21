@@ -1,0 +1,11 @@
+@model Ecommerce.Web.Models.Product
+@{
+    ViewData["Title"] = "Product Details";
+}
+<h2>@Model.Name</h2>
+<p>Category: @Model.Category</p>
+<p>Price: ₹@Model.Price</p>
+
+<form method="post" action="/Cart/Add/@Model.Id">
+  <button type="submit">Add to Cart</button>
+</form>

@@ -1,0 +1,22 @@
+@model IEnumerable<Ecommerce.Web.Models.Product>
+@{
+    ViewData["Title"] = "Checkout";
+}
+<h2>Checkout</h2>
+
+@if (!Model.Any())
+{
+  <p>No items to checkout.</p>
+}
+else
+{
+  <ul>
+  @foreach (var p in Model)
+  {
+    <li>@p.Name - ₹@p.Price</li>
+  }
+  </ul>
+  <form method="post" action="/Checkout/PlaceOrder">
+    <button type="submit">Place Order</button>
+  </form>
+}

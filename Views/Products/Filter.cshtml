@@ -1,0 +1,19 @@
+@model IEnumerable<Ecommerce.Web.Models.Product>
+@{
+    ViewData["Title"] = "Filtered Products";
+}
+<h2>Filtered: @ViewData["Category"] (@ViewData["Range"])</h2>
+
+@if (!Model.Any())
+{
+  <p>No products found.</p>
+}
+else
+{
+  <ul>
+  @foreach (var p in Model)
+  {
+    <li>@p.Name (₹@p.Price) - <a href="/Products/@p.Category/@p.Id">Details</a></li>
+  }
+  </ul>
+}
